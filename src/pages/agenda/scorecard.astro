@@ -1,0 +1,69 @@
+---
+import Button from '../../components/Button.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Link from '../../components/Link.astro';
+import Notice from '../../components/Notice.astro';
+import PageHero from '../../components/PageHero.astro';
+import StatTile from '../../components/StatTile.astro';
+import TrackerCard from '../../components/TrackerCard.astro';
+import { themes } from '../../data/themes';
+import Page from '../../layouts/Page.astro';
+import { formatDate, isSample, lastUpdated, priorities, TBC, vehicles } from '../../lib/register';
+import { STAGE_KEYS, STAGES, stageStep, STATUS } from '../../lib/stages';
+
+const slug = (s: string) => s.toLowerCase().replaceAll(' ', '-');
+const count = (test: (p: (typeof priorities)[number]) => boolean) => (isSample ? '[n]' : priorities.filter(test).length);
+const totals = [
+  { label: 'Tabled or further', value: count((p) => stageStep(p.stage) >= stageStep('tabled')) },
+  { label: 'Passed or adopted', value: count((p) => stageStep(p.stage) >= stageStep('passed')) },
+  { label: 'Budget lines secured', value: count((p) => stageStep(p.stage) >= stageStep('budget')) },
+  { label: 'Delayed or blocked', value: count((p) => p.status === 'delayed' || p.status === 'blocked') },
+];
+const filters = [
+  { key: 'theme', label: 'Theme', all: 'All themes', options: themes.map((t) => [String(t.number), `${t.number}. ${t.name}`]) },
+  { key: 'vehicle', label: 'Vehicle', all: 'All vehicles', options: vehicles.map((v) => [slug(v), v]) },
+  { key: 'stage', label: 'Stage', all: 'All stages', options: STAGE_KEYS.map((k) => [k, STAGES[k].label]) },
+  { key: 'status', label: 'Status', all: 'Any status', options: Object.entries(STATUS).map(([k, s]) => [k, s.label]) },
+];
+// The filters work in CSS alone: choosing an option hides the cards that do not match it.
+const filterCss = filters
+  .flatMap(({ key, options }) => options.map(([value]) => `main:has(#f-${key} option[value="${value}"]:checked) article:not([data-${key === 'theme' ? 'chapter' : key}="${value}"])`))
+  .join(',') + '{display:none}';
+---
+<Page title="Scorecard" description="Where every priority in the Youth Legislative Agenda stands: its Bill, motion or budget line, its champion, its stage and its next step." section="/agenda">
+  <style is:inline set:html={filterCss}></style>
+  <PageHero tone="sunken" title="Scorecard" lead={`Where every priority in the Legislative Agenda stands, read from the register the Secretariat keeps. Last updated ${lastUpdated}.`}>
+    <Crumbs slot="crumbs" trail={[['Legislative Agenda', '/agenda']]} here="Scorecard" />
+  </PageHero>
+  <section class="up-section"><div class="up-container">
+    {isSample && <Notice tone="warning" title="Sample layout"><p>Stages, champions and next steps below are placeholders until the register is live.</p></Notice>}
+    <div class="up-grid" style="margin-top: 32px;">{totals.map((t) => <StatTile value={t.value} label={t.label} note="From the register" />)}</div>
+    <form class="up-section" role="search" aria-label="Filter priorities">
+      <div class="up-grid">
+        {filters.map((f) => (
+          <div class="up-field"><label class="up-field-label" for={`f-${f.key}`}>{f.label}</label>
+            <select id={`f-${f.key}`} class="up-field-input up-select"><option value="">{f.all}</option>{f.options.map(([value, label]) => <option value={value}>{label}</option>)}</select>
+          </div>
+        ))}
+      </div>
+      <div class="up-hero-actions"><a href="#priorities" class="up-btn up-btn-primary up-btn-md site-show">Show priorities</a><Button type="reset" variant="quiet">Clear filters</Button><Link href="/agenda/scorecard.csv">Download the scorecard (CSV)</Link></div>
+    </form>
+    <h2 id="priorities" class="up-visually-hidden" tabindex="-1">Priorities</h2>
+    <div class="site-results">
+      <div class="up-grid up-grid-wide">
+        {priorities.map((p) => (
+          <TrackerCard
+            reference={[p.reference, p.tier && `Tier ${p.tier}`, !p.role && TBC.role].filter(Boolean).join(' · ')}
+            title={p.title} stage={p.stage} role={p.role || undefined}
+            vehicle={p.vehicle || TBC.vehicle} champion={p.champion || TBC.champion} alternate={p.alternate}
+            status={p.status || undefined} reason={p.reason}
+            lastMoved={p.last_movement && formatDate(p.last_movement)} next={p.next_step || TBC.next}
+            href={`/agenda/priorities/${p.id}`}
+            data-chapter={p.chapter} data-vehicle={slug(p.vehicle)} data-stage={p.stage} data-status={p.status}
+          />
+        ))}
+      </div>
+      <p class="site-count">Priorities shown: </p>
+    </div>
+  </div></section>
+</Page>

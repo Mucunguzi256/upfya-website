@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import Crumbs from '../../../components/Crumbs.astro';
+import PageHero from '../../../components/PageHero.astro';
+import ProgrammeCard from '../../../components/ProgrammeCard.astro';
+import Page from '../../../layouts/Page.astro';
+const programmes = (await getCollection('programmes')).sort((a, b) => a.data.order - b.data.order);
+---
+<Page title="Programmes" description="The Forum’s programmes, with the department proposed to lead each one and whether it is proposed, planned, approved, running or completed." section="/our-work">
+  <PageHero title="Programmes" lead="The Forum runs several programmes. Those from the draft Year One Work Plan show as planned until approved."><Crumbs slot="crumbs" trail={[['Our work', '/our-work']]} here="Programmes" /></PageHero>
+  <section class="up-section" style="padding-top: 0px;" aria-label="All programmes"><div class="up-container">
+    <h2 class="up-visually-hidden">All programmes</h2>
+    <div class="up-grid">{programmes.map(({ id, data }) => <ProgrammeCard title={data.title} department={data.department && `${data.department} (proposed department)`} status={data.status} summary={data.summary} meta={data.meta} href={`/our-work/programmes/${id}`} />)}</div>
+  </div></section>
+</Page>

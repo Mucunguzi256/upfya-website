@@ -1,0 +1,18 @@
+---
+import Crumbs from '../../../components/Crumbs.astro';
+import PageHero from '../../../components/PageHero.astro';
+import { byTier, TIERS } from '../../../data/schedule';
+import Page from '../../../layouts/Page.astro';
+import { url } from '../../../lib/url';
+---
+<Page title="Priority Bills and motions" description="The 15 Bills, policies and motions in the Youth Legislative Agenda 2026–2031, in three tiers." section="/agenda">
+  <PageHero title="Priority Bills and motions" lead="Every legislative vehicle in the Agenda, in three tiers. Sponsors and champions are assigned by caucus resolution.">
+    <Crumbs slot="crumbs" trail={[['Legislative Agenda', '/agenda']]} here="Priority Bills and motions" />
+  </PageHero>
+  {([1, 2, 3] as const).map((tier) => (
+    <section class:list={['up-section', tier === 2 && 'up-section-sunken']} aria-labelledby={`tier-${tier}`}><div class="up-container">
+      <div class="up-section-head"><h2 id={`tier-${tier}`}>{TIERS[tier].heading}</h2><p>{TIERS[tier].label}</p></div>
+      <div class="up-grid up-grid-wide">{byTier(tier).map((item) => <article class="up-tile"><span class="up-eyebrow">{TIERS[tier].role}</span><h3 class="up-tile-title"><a href={url(`/agenda/bills/${item.slug}`)}>{item.name}</a></h3><p>{item.purpose}</p></article>)}</div>
+    </div></section>
+  ))}
+</Page>

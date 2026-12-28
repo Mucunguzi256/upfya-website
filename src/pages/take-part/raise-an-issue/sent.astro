@@ -1,0 +1,12 @@
+---
+import Button from '../../../components/Button.astro';
+import Crumbs from '../../../components/Crumbs.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Page from '../../../layouts/Page.astro';
+// Visitors without JavaScript land here: the n8n webhook redirects to this address (docs/n8n-issue-form.md).
+---
+<Page title="Your issue was sent" description="What happens after you raise an issue with the Forum." section="/take-part">
+  <PageHero tone="sunken" title="Your issue was sent" lead="Thank you. The Secretariat has it."><Crumbs slot="crumbs" trail={[['Take part', '/take-part'], ['Raise an issue', '/take-part/raise-an-issue']]} here="Sent" /></PageHero>
+  <section class="up-section"><div class="up-container"><div class="up-prose"><h2 class="h2" style="margin-top: 0;">What happens next</h2><NextSteps /><p style="margin-top: 24px;"><Button href="/agenda/scorecard">See the scorecard</Button></p></div></div></section>
+</Page>

@@ -1,0 +1,21 @@
+---
+import Button from '../../components/Button.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import PageHero from '../../components/PageHero.astro';
+import Page from '../../layouts/Page.astro';
+import { url } from '../../lib/url';
+---
+<Page title="Take part" description="Every way to take part: raise an issue, petition Parliament, join a consultation or follow a priority." section="/take-part">
+  <PageHero tone="sunken" title="Take part" lead="Your issue goes to Parliament. Here is every way to be heard."><Crumbs slot="crumbs" here="Take part" />
+    <Button slot="actions" href="/take-part/raise-an-issue" variant="primary" size="lg">Raise an issue</Button>
+  </PageHero>
+  <section class="up-section" aria-label="Ways to take part"><div class="up-container">
+    <h2 class="up-visually-hidden">Ways to take part</h2>
+    <div class="up-grid up-grid-wide">
+      <article class="up-tile"><span class="up-eyebrow">Any time</span><h3 class="up-tile-title"><a href={url('/take-part/raise-an-issue')}>Raise an issue or petition Parliament</a></h3><p>Tell the Forum what is holding young people back where you live. Every entry is reviewed.</p></article>
+      <article class="up-tile"><span class="up-eyebrow">Any time</span><h3 class="up-tile-title"><a href={url('/agenda/scorecard')}>Follow a priority</a></h3><p>See where each priority in the Legislative Agenda stands, and who answers for it.</p></article>
+      <article class="up-tile"><span class="up-eyebrow">Proposed</span><h3 class="up-tile-title"><a href={url('/our-work/programmes/youth-fire-place-caravan')}>Youth Fire Place Caravan</a></h3><p>Join the dialogue when it reaches your region. Registration opens when dates are confirmed.</p></article>
+      <article class="up-tile"><span class="up-eyebrow">[Dates]</span><h3 class="up-tile-title">Consultations and regional youth parliaments</h3><p>Open consultations and youth parliament dates will be listed here.</p></article>
+    </div>
+  </div></section>
+</Page>

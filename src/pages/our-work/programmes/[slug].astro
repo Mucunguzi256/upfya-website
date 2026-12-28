@@ -1,0 +1,34 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Crumbs from '../../../components/Crumbs.astro';
+import Facts from '../../../components/Facts.astro';
+import Notice from '../../../components/Notice.astro';
+import Markdown from '../../../components/Markdown.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Page from '../../../layouts/Page.astro';
+import { PROGRAMME_STATUS } from '../../../lib/stages';
+export const getStaticPaths = async () => (await getCollection('programmes')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+interface Props { entry: CollectionEntry<'programmes'> }
+const { entry } = Astro.props;
+const { data } = entry;
+const status = PROGRAMME_STATUS[data.status];
+const facts: [string, string][] = [
+  ['Status', status],
+  ...data.facts.map((f): [string, string] => [f.term, f.value]),
+  ['Department', data.department ? `${data.department} (proposed, pending approval)` : '[To be confirmed]'],
+  ['Partners', '[Verified partners only]'],
+];
+---
+<Page title={data.title} description={data.summary.startsWith('[') ? `${data.title}, a ${status.toLowerCase()} programme of the Forum.` : data.summary} section="/our-work">
+  <PageHero tone="dark" motif={data.motif} eyebrow={`Programme · ${status}`} title={data.title} lead={data.lead}>
+    <Crumbs slot="crumbs" trail={[['Our work', '/our-work'], ['Programmes', '/our-work/programmes']]} here={data.title} />
+  </PageHero>
+  <div class="up-container"><div class="up-section"><Notice title={data.noticeTitle}><p>{data.notice}</p></Notice></div></div>
+  <section class="up-section" style="padding-top: 0px;">
+    <div class="up-container"><div class="up-split">
+      <div class="up-main up-prose site-md"><Markdown entry={entry} />{data.stops.length > 0 && <h2>Stops</h2>}</div>
+      <aside class="up-side"><div class="up-tile"><h2 class="up-tile-title">At a glance</h2><Facts facts={facts} /></div></aside>
+    </div></div>
+    {data.stops.length > 0 && <div class="up-container"><div class="up-grid">{data.stops.map((stop) => <article class="up-tile"><span class="up-eyebrow">{stop.dates}</span><h3 class="up-tile-title">{stop.place}</h3><p>{stop.venue} · Registration opens when dates are confirmed</p></article>)}</div></div>}
+  </section>
+</Page>

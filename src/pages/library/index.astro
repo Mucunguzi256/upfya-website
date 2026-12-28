@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import Crumbs from '../../components/Crumbs.astro';
+import PageHero from '../../components/PageHero.astro';
+import Page from '../../layouts/Page.astro';
+import { url } from '../../lib/url';
+const documents = await getCollection('library');
+const coming = [
+  ['Report', 'State of the Youth report', 'What the Forum pursued in the year, and what changed.'],
+  ['Report', 'Quarterly champion reports', 'Each champion’s progress on the priorities they carry.'],
+  ['Brief', 'Policy and monitoring briefs', 'Short papers on youth issues and government programmes.'],
+  ['Plan', 'Five-Year Blueprint and annual work plans', 'Published only once the Forum’s organs have adopted them.'],
+];
+---
+<Page title="Library" description="Documents from the Uganda Parliamentary Forum on Youth Affairs, each with a short summary and its file size." section="/library">
+  <PageHero title="Library" lead="The Forum’s documents, each with a short summary and its file size, so you know what a download will cost."><Crumbs slot="crumbs" here="Library" /></PageHero>
+  <section class="up-section" style="padding-top: 0px;" aria-labelledby="documents"><div class="up-container">
+    <div class="up-section-head"><h2 id="documents">Documents</h2></div>
+    <div class="up-grid up-grid-wide">{documents.map(({ id, data }) => <article class="up-tile"><span class="up-eyebrow">{data.type} · {data.year}</span><h3 class="up-tile-title"><a href={url(`/library/${id}`)}>{data.title}</a></h3><p>{data.summary}</p></article>)}</div>
+  </div></section>
+  <section class="up-section up-section-sunken" aria-labelledby="coming"><div class="up-container">
+    <div class="up-section-head"><h2 id="coming">Still to come</h2><p>None of these has been published yet.</p></div>
+    <div class="up-grid">{coming.map(([type, title, text]) => <article class="up-tile"><span class="up-eyebrow">{type} · [Date]</span><h3 class="up-tile-title">{title}</h3><p>{text}</p></article>)}</div>
+  </div></section>
+</Page>

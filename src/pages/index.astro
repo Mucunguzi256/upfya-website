@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import Button from '../components/Button.astro';
+import Link from '../components/Link.astro';
+import Notice from '../components/Notice.astro';
+import PageHero from '../components/PageHero.astro';
+import ProgrammeCard from '../components/ProgrammeCard.astro';
+import StatTile from '../components/StatTile.astro';
+import { byTier, schedule, TIERS } from '../data/schedule';
+import { themes } from '../data/themes';
+import Page from '../layouts/Page.astro';
+import { byChapter, priorities } from '../lib/register';
+import { url } from '../lib/url';
+const programmes = (await getCollection('programmes')).sort((a, b) => a.data.order - b.data.order).slice(0, 4);
+---
+<Page description="What Uganda’s Youth Members of Parliament have promised young people, the Bill, motion or budget line that will carry each promise, and where each one stands.">
+  <PageHero tone="dark" motif eyebrow="Youth Legislative Agenda 2026–2031" title="Youth as drivers of a modern and prosperous Uganda" lead="Every priority in the Forum’s five-year agenda names the Bill, motion, question or budget line that will carry it, and the Member of Parliament who answers for it. Ask us about them.">
+    <Fragment slot="actions"><Button href="/agenda/scorecard" variant="accent" size="lg">See the scorecard</Button><Button href="/take-part/raise-an-issue" size="lg">Raise an issue</Button></Fragment>
+  </PageHero>
+  <section class="up-section" aria-label="The Agenda in numbers"><div class="up-container"><div class="up-grid">
+    <StatTile value={priorities.length} label="Priority actions" note="Legislative Agenda, chapters 1 to 7" />
+    <StatTile value={themes.length} label="Themes" note="From human capital to fiscal accountability" />
+    <StatTile value={byTier(1).length} label="Flagship Bills" note="Sponsored or re-tabled by the Forum" />
+    <StatTile value={schedule.length} label="Bills, policies and motions" note="The schedule in chapter 8" />
+  </div></div></section>
+  <section class="up-section" aria-labelledby="bills"><div class="up-container">
+    <div class="up-section-head"><h2 id="bills">Three flagship Bills</h2><p>The Bills the Forum will sponsor or re-table this term, in order of readiness.</p><Link href="/agenda/bills">All Bills and motions</Link></div>
+    <div class="up-grid up-grid-wide">
+      {byTier(1).map((bill) => <article class="up-tile"><span class="up-eyebrow">{TIERS[1].label} · {TIERS[1].role}</span><h3 class="up-tile-title"><a href={url(`/agenda/bills/${bill.slug}`)}>{bill.name}</a></h3><p>{bill.purpose}</p><Link href="/agenda/scorecard">Where it stands<span class="up-visually-hidden">: {bill.name}</span></Link></article>)}
+    </div>
+  </div></section>
+  <section class="up-section up-section-sunken" aria-labelledby="themes"><div class="up-container">
+    <div class="up-section-head"><h2 id="themes">Seven themes</h2><p>The Agenda follows the National Youth Manifesto and NDP IV, chapter by chapter.</p></div>
+    <div class="up-grid">
+      {themes.map((t) => <article class="up-tile"><span class="up-eyebrow">Chapter {t.number}</span><h3 class="up-tile-title"><a href={url(`/agenda/themes/${t.number}`)}>{t.name}</a></h3><p>{t.blurb}</p><span class="up-eyebrow">{byChapter(t.number).length} priority actions</span></article>)}
+    </div>
+  </div></section>
+  <section class="up-section" aria-labelledby="programmes"><div class="up-container">
+    <div class="up-section-head"><h2 id="programmes">Programmes</h2><p>The Forum runs several programmes. Those from the draft Year One Work Plan show as planned until approved.</p><Link href="/our-work/programmes">All programmes</Link></div>
+    <div class="up-grid">
+      {programmes.map(({ id, data }) => <ProgrammeCard title={data.title} department={data.department && `${data.department} (proposed department)`} status={data.status} summary={data.summary} meta={data.meta} href={`/our-work/programmes/${id}`} />)}
+    </div>
+  </div></section>
+  <section class="up-section up-section-sunken" aria-labelledby="take-part"><div class="up-container">
+    <div class="up-section-head"><h2 id="take-part">Be heard in Parliament</h2></div>
+    <div class="up-split">
+      <div class="up-main up-prose"><p>The Forum’s constitution gives young people a platform to petition Parliament on the matters that concern them. Tell us what is holding young people back where you live. Every issue is reviewed, linked to a priority or taken to Parliament, and you can follow what happens.</p><Button href="/take-part/raise-an-issue" variant="primary" size="lg">Raise an issue</Button></div>
+      <div class="up-side"><Notice title="Prefer paper?"><p>Issue forms are also available at Forum events and entered by the Secretariat.</p></Notice></div>
+    </div>
+  </div></section>
+</Page>

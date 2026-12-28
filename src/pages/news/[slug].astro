@@ -1,0 +1,15 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Crumbs from '../../components/Crumbs.astro';
+import Markdown from '../../components/Markdown.astro';
+import PageHero from '../../components/PageHero.astro';
+import Page from '../../layouts/Page.astro';
+import { formatDate } from '../../lib/register';
+export const getStaticPaths = async () => (await getCollection('news', ({ data }) => !data.draft)).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+interface Props { entry: CollectionEntry<'news'> }
+const { data } = Astro.props.entry;
+---
+<Page title={data.title} description={data.summary} section="/news">
+  <PageHero eyebrow={formatDate(data.date.toISOString())} title={data.title} lead={data.summary}><Crumbs slot="crumbs" trail={[['News', '/news']]} here={data.title} /></PageHero>
+  <section class="up-section" style="padding-top: 0px;"><div class="up-container"><div class="up-prose site-md"><Markdown entry={Astro.props.entry} /></div></div></section>
+</Page>

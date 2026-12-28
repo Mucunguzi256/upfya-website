@@ -1,0 +1,24 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import Link from '../../components/Link.astro';
+import Notice from '../../components/Notice.astro';
+import PageHero from '../../components/PageHero.astro';
+import { departments, pillars, priorityAreas } from '../../data/forum';
+import Page from '../../layouts/Page.astro';
+---
+<Page title="Our work" description="The Forum’s proposed pillars, priority areas and departments, and its programmes, for 2026 to 2031." section="/our-work">
+  <PageHero title="Our work" lead="The draft Five-Year Blueprint proposes four pillars, eight priority areas and five departments for the Forum’s work."><Crumbs slot="crumbs" here="Our work" /></PageHero>
+  <div class="up-container"><Notice tone="warning" title="Proposed, pending approval"><p>This page follows the draft Five-Year Blueprint 2026–2031, which the Forum’s organs have not yet approved. The pillars, priority areas and departments below are proposals, not results.</p></Notice></div>
+  <section class="up-section" aria-labelledby="pillars"><div class="up-container">
+    <div class="up-section-head"><h2 id="pillars">Four proposed pillars</h2></div>
+    <div class="up-grid">{pillars.map(([name, text], i) => <article class="up-tile"><span class="up-eyebrow">Pillar {i + 1}</span><h3 class="up-tile-title">{name}</h3><p>{text}</p></article>)}</div>
+  </div></section>
+  <section class="up-section up-section-sunken" aria-labelledby="areas"><div class="up-container">
+    <div class="up-section-head"><h2 id="areas">Eight proposed priority areas</h2></div>
+    <ol class="up-ordered">{priorityAreas.map((area) => <li>{area}</li>)}</ol>
+  </div></section>
+  <section class="up-section" aria-labelledby="departments"><div class="up-container">
+    <div class="up-section-head"><h2 id="departments">Five proposed departments</h2><Link href="/our-work/programmes">See the programmes</Link></div>
+    <div class="up-grid">{departments.map((d) => <article class="up-tile"><span class="up-eyebrow">Proposed department</span><h3 class="up-tile-title">{d.name}</h3><p>{d.portfolio}</p></article>)}</div>
+  </div></section>
+</Page>

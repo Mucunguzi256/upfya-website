@@ -1,0 +1,59 @@
+---
+import Button from '../../../components/Button.astro';
+import Crumbs from '../../../components/Crumbs.astro';
+import Facts from '../../../components/Facts.astro';
+import Link from '../../../components/Link.astro';
+import PageHero from '../../../components/PageHero.astro';
+import StepIndicator from '../../../components/StepIndicator.astro';
+import { notes } from '../../../data/priority-notes';
+import { schedule } from '../../../data/schedule';
+import { themes } from '../../../data/themes';
+import Page from '../../../layouts/Page.astro';
+import { formatDate, isSample, priorities, TBC, type Priority } from '../../../lib/register';
+import { ROLES, STAGES, stageStep, STATUS } from '../../../lib/stages';
+
+export const getStaticPaths = () => priorities.map((p) => ({ params: { id: p.id }, props: { p } }));
+interface Props { p: Priority }
+const { p } = Astro.props;
+const theme = themes.find((t) => String(t.number) === p.chapter)!;
+const note = notes[p.id];
+const item = schedule.find((s) => s.rows.length === 1 && s.rows[0] === p.id);
+const tierNote = { '1': ' (Tier 1, sponsored by the Forum)', '2': ' (Tier 2, supported if tabled)', '3': ' (Tier 3, pursued by motion)', '': '' }[p.tier];
+const facts: [string, string][] = [
+  ['Vehicle', (p.vehicle || TBC.vehicle) + tierNote],
+  ['Champion', p.champion || TBC.champion],
+  ['Alternate', p.alternate || TBC.champion],
+  ['Stage', isSample ? '[From the register]' : STAGES[p.stage].label],
+  ['Status', p.status ? STATUS[p.status].label + (p.reason ? `: ${p.reason}` : '') : '[On track, delayed or blocked, with the reason]'],
+  ['Last movement', p.last_movement ? formatDate(p.last_movement) : '[Date]'],
+  ['Next step', p.next_step || '[Step, owner and date]'],
+];
+---
+<Page title={p.title} description={`${p.title}. What the Youth Legislative Agenda asks, who carries it and where it stands.`} section="/agenda">
+  <PageHero eyebrow={`${p.reference} · ${theme.name} · ${p.role ? ROLES[p.role] : TBC.role}`} title={p.title}>
+    <Crumbs slot="crumbs" trail={[['Legislative Agenda', '/agenda'], ['Scorecard', '/agenda/scorecard']]} here={item?.short ?? item?.name ?? `Priority ${p.id.replaceAll('-', '.')}`} />
+  </PageHero>
+  <section class="up-section" style="padding-top: 0px;"><div class="up-container"><div class="up-split">
+    <div class="up-main">
+      <StepIndicator current={stageStep(p.stage)} />
+      <div class="up-prose">
+        <h2 class="h2" style="margin-top: 32px;">What the Agenda asks</h2>
+        <p>{p.summary}</p>
+        {note?.more && <p>{note.more}</p>}
+        <h2 class="h2">What Government has committed to</h2>
+        {note?.commitment ? <p>{note.commitment}</p> : <><p>On this theme as a whole:</p><p>{theme.commitment}</p></>}
+        <h2 class="h2">Movement so far</h2>
+      </div>
+      <div class="up-scroll"><table class="up-table">
+        <thead><tr><th scope="col">Date</th><th scope="col">What happened</th><th scope="col">Evidence</th></tr></thead>
+        <tbody><tr><td>{p.last_movement ? formatDate(p.last_movement) : '[Date]'}</td><td>{p.last_movement ? STAGES[p.stage].label : '[Movement, from the register]'}</td><td>[Order Paper, Hansard or committee report]</td></tr></tbody>
+      </table></div>
+    </div>
+    <aside class="up-side"><div class="up-tile">
+      <h2 class="up-tile-title">At a glance</h2>
+      <Facts facts={facts} />
+      <Button href={`/take-part/raise-an-issue?priority=${p.id}`}>Raise an issue about this priority</Button>
+      <Link href={`/library?priority=${p.id}`}>Champion reports on this priority</Link>
+    </div></aside>
+  </div></div></section>
+</Page>

@@ -1,0 +1,30 @@
+---
+import Crumbs from '../../../components/Crumbs.astro';
+import Facts from '../../../components/Facts.astro';
+import PageHero from '../../../components/PageHero.astro';
+import TrackerCard from '../../../components/TrackerCard.astro';
+import { schedule, TIERS, type Instrument } from '../../../data/schedule';
+import Page from '../../../layouts/Page.astro';
+import { byId, TBC } from '../../../lib/register';
+export const getStaticPaths = () => schedule.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+interface Props { item: Instrument }
+const { item } = Astro.props;
+const tier = TIERS[item.tier];
+const rows = item.rows.map(byId).filter((p) => p !== undefined);
+---
+<Page title={item.name} description={`${item.name}: ${item.purpose}`} section="/agenda">
+  <PageHero eyebrow={`Tier ${item.tier} · ${tier.role}`} title={item.name}>
+    <Crumbs slot="crumbs" trail={[['Legislative Agenda', '/agenda'], ['Priority Bills and motions', '/agenda/bills']]} here={item.name} />
+  </PageHero>
+  <section class="up-section" style="padding-top: 0px;"><div class="up-container"><div class="up-split">
+    <div class="up-main">
+      <div class="up-prose"><h2 class="h2" style="margin-top: 0;">What it would do</h2><p>{item.purpose}</p><h2 class="h2">Where it stands</h2>
+        {rows.length === 0 && <p>This item is in the Agenda’s schedule but has no priority action of its own in the register yet, so its progress is not tracked on the scorecard.</p>}
+      </div>
+      <div class="up-stack" style="padding: 0;">
+        {rows.map((p) => <TrackerCard reference={`${p.reference}${p.tier && ` · Tier ${p.tier}`}${p.role ? '' : ` · ${TBC.role}`}`} title={p.title} stage={p.stage} role={p.role || undefined} vehicle={p.vehicle || TBC.vehicle} champion={p.champion || TBC.champion} alternate={p.alternate} status={p.status || undefined} reason={p.reason} next={p.next_step || TBC.next} href={`/agenda/priorities/${p.id}`} />)}
+      </div>
+    </div>
+    <aside class="up-side"><div class="up-tile"><h2 class="up-tile-title">At a glance</h2><Facts facts={[['Tier', String(item.tier)], ['The Forum’s part', tier.heading], ['Sponsor', TBC.champion]]} /></div></aside>
+  </div></div></section>
+</Page>

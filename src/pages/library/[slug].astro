@@ -1,0 +1,19 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Button from '../../components/Button.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Facts from '../../components/Facts.astro';
+import Markdown from '../../components/Markdown.astro';
+import PageHero from '../../components/PageHero.astro';
+import Page from '../../layouts/Page.astro';
+export const getStaticPaths = async () => (await getCollection('library')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+interface Props { entry: CollectionEntry<'library'> }
+const { data } = Astro.props.entry;
+---
+<Page title={data.title} description={data.summary} section="/library">
+  <PageHero eyebrow={`${data.type} · ${data.year}`} title={data.title} lead={data.summary}><Crumbs slot="crumbs" trail={[['Library', '/library']]} here={data.title} /></PageHero>
+  <section class="up-section" style="padding-top: 0px;"><div class="up-container"><div class="up-split">
+    <div class="up-main up-prose site-md"><Markdown entry={Astro.props.entry} /></div>
+    <aside class="up-side"><div class="up-tile"><h2 class="up-tile-title">Download</h2><Facts facts={[['Format', 'PDF'], ['Size', data.size]]} />{data.file ? <Button href={data.file} variant="primary">Download (PDF, {data.size})</Button> : <p>[The PDF will be added here once the document is approved for publication]</p>}</div></aside>
+  </div></div></section>
+</Page>

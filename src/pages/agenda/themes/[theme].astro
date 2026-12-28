@@ -1,0 +1,33 @@
+---
+import Crumbs from '../../../components/Crumbs.astro';
+import Link from '../../../components/Link.astro';
+import PageHero from '../../../components/PageHero.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import { themes, type Theme } from '../../../data/themes';
+import Page from '../../../layouts/Page.astro';
+import { byChapter, TBC } from '../../../lib/register';
+import { ROLES } from '../../../lib/stages';
+export const getStaticPaths = () => themes.map((theme) => ({ params: { theme: String(theme.number) }, props: { theme } }));
+interface Props { theme: Theme }
+const { theme } = Astro.props;
+const rows = byChapter(theme.number);
+const sections = Object.entries(theme.sections).map(([number, name]) => ({ number, name, rows: rows.filter((p) => p.id.startsWith(`${number.replace('.', '-')}-`)) }));
+---
+<Page title={theme.name} description={`${theme.name}: ${rows.length} priority actions in the Youth Legislative Agenda 2026–2031. ${theme.blurb}.`} section="/agenda">
+  <PageHero eyebrow={`Chapter ${theme.number} · ${rows.length} priority actions`} title={theme.name} lead={theme.aim}>
+    <Crumbs slot="crumbs" trail={[['Legislative Agenda', '/agenda']]} here={theme.name} />
+  </PageHero>
+  <section class="up-section" style="padding-top: 0px;" aria-label="About this theme"><div class="up-container"><div class="up-grid up-grid-wide">
+    <article class="up-tile"><h2 class="up-tile-title">What Government has committed to</h2><p>{theme.commitment}</p></article>
+    <article class="up-tile"><h2 class="up-tile-title">How progress will be judged</h2><p>{theme.judged}</p></article>
+  </div></div></section>
+  {sections.map((s, i) => (
+    <section class:list={['up-section', i % 2 === 0 && 'up-section-sunken']} aria-labelledby={`s-${i}`}><div class="up-container">
+      <div class="up-section-head"><h2 id={`s-${i}`}>{s.name}</h2></div>
+      <div class="up-scroll"><table class="up-table">
+        <thead><tr><th scope="col">Priority action</th><th scope="col">Vehicle</th><th scope="col">Who acts</th><th scope="col">Stage</th></tr></thead>
+        <tbody>{s.rows.map((p) => <tr><td><Link href={`/agenda/priorities/${p.id}`}>{p.title}</Link></td><td>{p.vehicle || TBC.vehicle}</td><td>{p.role ? ROLES[p.role] : TBC.role}</td><td><StatusBadge stage={p.stage} /></td></tr>)}</tbody>
+      </table></div>
+    </div></section>
+  ))}
+</Page>

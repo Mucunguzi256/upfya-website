@@ -1,0 +1,36 @@
+---
+import Button from '../../components/Button.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Link from '../../components/Link.astro';
+import Notice from '../../components/Notice.astro';
+import PageHero from '../../components/PageHero.astro';
+import Page from '../../layouts/Page.astro';
+import { priorities, TBC } from '../../lib/register';
+const assigned = priorities.filter((p) => p.champion);
+---
+<Page title="Champions" description="The Members of Parliament who carry each priority in the Youth Legislative Agenda, and what a champion must do." section="/agenda">
+  <PageHero title="Champions" lead="Every priority carries a named Member of Parliament, because a priority owned by everyone is followed through by no one.">
+    <Crumbs slot="crumbs" trail={[['Legislative Agenda', '/agenda']]} here="Champions" />
+  </PageHero>
+  <section class="up-section" style="padding-top: 0px;"><div class="up-container"><div class="up-split">
+    <div class="up-main">
+      <div class="up-prose"><h2 class="h2" style="margin-top: 0;">What a champion does</h2></div>
+      <ol class="up-ordered">
+        <li>Moves or sponsors the Bill or motion, or finds a Member who will.</li>
+        <li>Attends and speaks to the priority in committee.</li>
+        <li>Sends a report every quarter, within fourteen days of the quarterly budget performance reports.</li>
+        <li>Makes or joins at least one monitoring visit a year.</li>
+        <li>Tells the caucus when a priority is blocked.</li>
+      </ol>
+      <div class="up-prose"><h2 class="h2">Who carries what</h2></div>
+      <div class="up-scroll"><table class="up-table">
+        <thead><tr><th scope="col">Priority</th><th scope="col">Champion</th><th scope="col">Alternate</th></tr></thead>
+        <tbody>{assigned.length ? assigned.map((p) => <tr><td><Link href={`/agenda/priorities/${p.id}`}>{p.title}</Link></td><td>{p.champion}</td><td>{p.alternate || TBC.champion}</td></tr>) : <tr><td>[Priority]</td><td>{TBC.champion}</td><td>{TBC.champion}</td></tr>}</tbody>
+      </table></div>
+    </div>
+    <div class="up-side">
+      <Notice title="How champions are chosen"><p>The caucus assigns a champion and an alternate to every priority by resolution. No Member should hold more than three.</p></Notice>
+      <p><Button href="/agenda/scorecard">See the scorecard</Button></p>
+    </div>
+  </div></div></section>
+</Page>

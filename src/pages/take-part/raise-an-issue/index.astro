@@ -1,0 +1,76 @@
+---
+import Button from '../../../components/Button.astro';
+import Crumbs from '../../../components/Crumbs.astro';
+import Link from '../../../components/Link.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+import Notice from '../../../components/Notice.astro';
+import PageHero from '../../../components/PageHero.astro';
+import TextField from '../../../components/TextField.astro';
+import { themes } from '../../../data/themes';
+import Page from '../../../layouts/Page.astro';
+const endpoint = import.meta.env.PUBLIC_ISSUE_FORM_ENDPOINT?.trim() || undefined;
+if (endpoint && !/^(https:\/\/|http:\/\/localhost[:/])/.test(endpoint)) throw new Error('PUBLIC_ISSUE_FORM_ENDPOINT must start with https://');
+---
+<Page title="Raise an issue" description="Tell the Forum what is holding young people back where you live, or petition Parliament." section="/take-part">
+  <PageHero tone="sunken" title="Raise an issue or petition Parliament" lead="Tell the Forum what is holding young people back where you live. Every entry is reviewed, linked to a priority in the Legislative Agenda, or taken to Parliament as a petition, question or new evidence.">
+    <Crumbs slot="crumbs" trail={[['Take part', '/take-part']]} here="Raise an issue" />
+  </PageHero>
+  <section class="up-section"><div class="up-container"><div class="up-split">
+    <div class="up-main">
+      {!endpoint && <div style="margin-bottom: 24px;"><Notice tone="warning" title="This form isn’t connected yet"><p>You can read it, but you can’t send it. It will open once the Secretariat is ready to receive issues.</p></Notice></div>}
+      <form id="issue-form" method="post" action={endpoint} style="display: flex; flex-direction: column; gap: 24px;">
+        <p id="about-priority" hidden style="margin: 0;">This issue is about priority <strong></strong>.</p>
+        <input type="hidden" name="priority" value="" />
+        <TextField id="issue" name="issue" label="What is the issue?" hint="Describe it in your own words. Please leave out anyone’s personal details." multiline required />
+        <TextField id="district" name="district" label="District" hint="For example, Kabale or Lira" required />
+        <div class="up-field"><label class="up-field-label" for="theme">Which theme is it closest to?</label><select id="theme" name="theme" class="up-field-input up-select"><option>Not sure</option>{themes.map((t) => <option>{t.name}</option>)}</select></div>
+        <TextField id="name" name="name" label="Your name (optional)" autocomplete="name" />
+        <TextField id="phone" name="phone" type="tel" label="Phone number for SMS updates (optional)" hint="We use it only to tell you when your issue moves." autocomplete="tel" />
+        <label class="up-check"><input type="checkbox" name="consent" value="yes" required /><span>I agree that the Forum may publish my issue without my name or phone number.</span></label>
+        <div><Button type="submit" variant="primary" size="lg" disabled={!endpoint}>Send your issue</Button><div id="issue-error"></div></div>
+      </form>
+      <template id="issue-failed"><div style="margin-top: 24px;"><Notice tone="error" title="Your issue was not sent"><p>Check your connection and send it again. What you wrote is still in the form.</p></Notice></div></template>
+      <template id="issue-sent"><Notice tone="success" title="Your issue was sent"><p><strong>What happens next</strong></p><NextSteps /></Notice></template>
+    </div>
+    <aside class="up-side">
+      <div class="up-tile"><h2 class="up-tile-title">What happens next</h2><NextSteps /></div>
+      <div style="margin-top: 16px;"><Notice title="Your data"><p>Handled under the Data Protection and Privacy Act, 2019. <Link href="/privacy">Read the privacy notice</Link>.</p></Notice></div>
+    </aside>
+  </div></div></section>
+</Page>
+<script>
+  // Without this script the form still posts straight to the endpoint.
+  const form = document.querySelector<HTMLFormElement>('#issue-form')!;
+  const copy = (id: string) => document.querySelector<HTMLTemplateElement>(id)!.content.cloneNode(true);
+
+  const priority = new URLSearchParams(location.search).get('priority') ?? '';
+  if (/^\d-\d-\d{1,2}$/.test(priority)) {
+    form.querySelector<HTMLInputElement>('[name="priority"]')!.value = priority;
+    const line = form.querySelector<HTMLElement>('#about-priority')!;
+    line.querySelector('strong')!.textContent = priority.replaceAll('-', '.');
+    line.hidden = false;
+  }
+
+  if (form.hasAttribute('action')) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
+      const error = form.querySelector('#issue-error')!;
+      error.replaceChildren();
+      button.disabled = true;
+      try {
+        const fields = [...new FormData(form)].map(([name, value]) => [name, String(value)]);
+        const response = await fetch(form.action, { method: 'POST', body: new URLSearchParams(fields), signal: AbortSignal.timeout(30_000) });
+        if (!response.ok) throw new Error(String(response.status));
+        const holder = document.createElement('div');
+        holder.tabIndex = -1;
+        holder.append(copy('#issue-sent'));
+        form.replaceWith(holder);
+        holder.focus();
+      } catch {
+        error.append(copy('#issue-failed'));
+        button.disabled = false;
+      }
+    });
+  }
+</script>

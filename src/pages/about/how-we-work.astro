@@ -1,0 +1,23 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import Notice from '../../components/Notice.astro';
+import PageHero from '../../components/PageHero.astro';
+import { departments, organs } from '../../data/forum';
+import Page from '../../layouts/Page.astro';
+---
+<Page title="How the Forum works" description="The Forum’s five constitutional organs, its membership and its Secretariat." section="/about">
+  <PageHero title="How the Forum works" lead="Five constitutional organs govern the Forum. Its Secretariat does the daily work."><Crumbs slot="crumbs" trail={[['About', '/about']]} here="How the Forum works" /></PageHero>
+  <section class="up-section" style="padding-top: 0px;" aria-labelledby="organs"><div class="up-container">
+    <div class="up-section-head"><h2 id="organs">Constitutional organs</h2></div>
+    <div class="up-scroll"><table class="up-table"><tbody>{organs.map(([name, text]) => <tr><th scope="row">{name}</th><td>{text}</td></tr>)}</tbody></table></div>
+  </div></section>
+  <section class="up-section up-section-sunken" aria-labelledby="membership"><div class="up-container">
+    <div class="up-section-head"><h2 id="membership">Membership</h2></div>
+    <div class="up-prose"><p>Membership is open to every Member of Parliament who supports the Forum’s objectives. People who have left Parliament, and the chairperson of the National Youth Council, can be ex-officio members, without a vote.</p><p>Current members: [Names]</p></div>
+  </div></section>
+  <section class="up-section" aria-labelledby="departments"><div class="up-container">
+    <div class="up-section-head"><h2 id="departments">Proposed departments of the Secretariat</h2></div>
+    <Notice tone="warning" title="Proposed, pending approval"><p>The five departments come from the draft Five-Year Blueprint 2026–2031 and are pending approval. They would be management units of the Secretariat, not constitutional organs.</p></Notice>
+    <div class="up-grid" style="margin-top: 24px;">{departments.map((d) => <article class="up-tile"><span class="up-eyebrow">Proposed department</span><h3 class="up-tile-title">{d.name}</h3><p>{d.portfolio}</p></article>)}</div>
+  </div></section>
+</Page>

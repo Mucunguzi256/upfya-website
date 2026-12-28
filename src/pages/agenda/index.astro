@@ -1,0 +1,53 @@
+---
+import Button from '../../components/Button.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Link from '../../components/Link.astro';
+import Notice from '../../components/Notice.astro';
+import PageHero from '../../components/PageHero.astro';
+import StatTile from '../../components/StatTile.astro';
+import { byTier, TIERS } from '../../data/schedule';
+import { themes } from '../../data/themes';
+import Page from '../../layouts/Page.astro';
+import { byChapter, priorities } from '../../lib/register';
+---
+<Page title="The Youth Legislative Agenda" description="The Youth Legislative Agenda 2026–2031 in plain words: seven themes, the priority Bills and motions, and how progress is reported." section="/agenda">
+  <PageHero eyebrow="2026–2031 · Popular version" title="The Youth Legislative Agenda" lead="Youth as Drivers of a Modern and Prosperous Uganda. The Agenda turns the National Youth Manifesto 2026–2031 into parliamentary action: for each demand it shows where Government has already committed itself, names the vehicle that will pursue it, and assigns a Youth MP to champion it.">
+    <Crumbs slot="crumbs" here="Legislative Agenda" />
+    <Fragment slot="actions"><Button href="/library/legislative-agenda-2026-2031" variant="primary" size="lg">Read the Agenda (PDF, [size])</Button><Button href="/agenda/scorecard" size="lg">See the scorecard</Button></Fragment>
+    <div slot="aside" class="up-grid"><StatTile value={priorities.length} label="Priority actions" /><StatTile value={themes.length} label="Themes" /></div>
+  </PageHero>
+  <div class="up-container" style="padding-top: 8px;"><Notice title="Foreword to come"><p>The Speaker’s foreword will be added once it is signed.</p></Notice></div>
+  <section class="up-section" aria-labelledby="read"><div class="up-container">
+    <div class="up-section-head"><h2 id="read">How to read a priority</h2><p>The Forum is a caucus within Parliament, not an implementing agency. The verb in each priority says who must act.</p></div>
+    <div class="up-grid">
+      <article class="up-tile"><span class="up-eyebrow">sponsor, move, commission, convene, establish, interrogate</span><h3 class="up-tile-title">Forum acts</h3><p>The Forum answers for the act itself, such as tabling a Bill or moving a motion.</p></article>
+      <article class="up-tile"><span class="up-eyebrow">urge, advocate, call for</span><h3 class="up-tile-title">Forum pursues</h3><p>Government must deliver. The Forum pursues it and reports on progress.</p></article>
+      <article class="up-tile"><span class="up-eyebrow">make the case for</span><h3 class="up-tile-title">Forum makes the case</h3><p>Not yet backed by a written Government commitment, so it is argued on its merits first.</p></article>
+    </div>
+  </div></section>
+  <section class="up-section up-section-sunken" aria-labelledby="themes"><div class="up-container">
+    <div class="up-section-head"><h2 id="themes">Seven themes</h2></div>
+    <div class="up-scroll"><table class="up-table">
+      <thead><tr><th scope="col">Chapter</th><th scope="col">Theme</th><th scope="col">Priority actions</th></tr></thead>
+      <tbody>{themes.map((t) => <tr><td>{t.number}</td><td><Link href={`/agenda/themes/${t.number}`}>{t.name}</Link><div class="up-eyebrow">{t.blurb}</div></td><td>{byChapter(t.number).length}</td></tr>)}</tbody>
+    </table></div>
+  </div></section>
+  <section class="up-section" aria-labelledby="schedule"><div class="up-container">
+    <div class="up-section-head"><h2 id="schedule">Priority Bills and motions</h2><p>Chapter 8 gathers every legislative vehicle in three tiers.</p></div>
+    <div class="up-grid up-grid-wide">
+      {([1, 2, 3] as const).map((tier) => <article class="up-tile"><span class="up-eyebrow">{TIERS[tier].label}</span><h3 class="up-tile-title">{TIERS[tier].heading}</h3><ul class="up-ordered">{byTier(tier).map((item) => <li>{item.name}</li>)}</ul></article>)}
+    </div>
+  </div></section>
+  <section class="up-section up-section-sunken" aria-labelledby="reporting"><div class="up-container">
+    <div class="up-section-head"><h2 id="reporting">How progress is reported</h2></div>
+    <div class="up-split">
+      <div class="up-main"><ol class="up-ordered">
+        <li>One register, kept by the Secretariat, with a row for every priority action. The caucus, the Manifesto Implementation Unit and this site read from it.</li>
+        <li>Every priority has a champion and an alternate, assigned by caucus resolution. No Member holds more than three.</li>
+        <li>Champions report every quarter, within fourteen days of the quarterly budget performance reports.</li>
+        <li>An annual State of the Youth report, and a mid-term review in 2028/29.</li>
+      </ol></div>
+      <div class="up-side"><Button href="/agenda/champions">Meet the champions</Button></div>
+    </div>
+  </div></section>
+</Page>

@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import Crumbs from '../../components/Crumbs.astro';
+import PageHero from '../../components/PageHero.astro';
+import Page from '../../layouts/Page.astro';
+import { formatDate } from '../../lib/register';
+import { url } from '../../lib/url';
+const items = (await getCollection('news', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Page title="News" description="News and events from the Uganda Parliamentary Forum on Youth Affairs." section="/news">
+  <PageHero title="News" lead="What the Forum has done in Parliament and with young people, and what is coming up."><Crumbs slot="crumbs" here="News" /></PageHero>
+  <section class="up-section" style="padding-top: 0px;" aria-labelledby="latest"><div class="up-container">
+    <div class="up-section-head"><h2 id="latest">Latest</h2></div>
+    {items.length === 0 && <p>Nothing has been published yet. News and events will appear here.</p>}
+    <div class="up-grid up-grid-wide">{items.map(({ id, data }) => <article class="up-tile"><span class="up-eyebrow">{formatDate(data.date.toISOString())}</span><h3 class="up-tile-title"><a href={url(`/news/${id}`)}>{data.title}</a></h3><p>{data.summary}</p></article>)}</div>
+  </div></section>
+  <section class="up-section up-section-sunken" aria-labelledby="press"><div class="up-container"><div class="up-section-head"><h2 id="press">For the press</h2><p>[Press contact]</p></div></div></section>
+</Page>

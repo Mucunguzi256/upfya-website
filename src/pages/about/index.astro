@@ -1,0 +1,38 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import Notice from '../../components/Notice.astro';
+import PageHero from '../../components/PageHero.astro';
+import People from '../../components/People.astro';
+import { departments, organs } from '../../data/forum';
+import Page from '../../layouts/Page.astro';
+const values = [
+  ['Equity and accessibility', 'Work reaches every region and attends to exclusion, including gender and disability.'],
+  ['Responsiveness to youth demands', 'We respond to issues young people raise and evidence supports.'],
+  ['Respect for humanity', 'Everyone engaged through the Forum is treated with dignity.'],
+  ['Integrity', 'We work honestly, transparently and accountably.'],
+];
+---
+<Page title="About UPFYA" description="Who the Uganda Parliamentary Forum on Youth Affairs is: its vision, mission and values, its leadership and how it works." section="/about">
+  <PageHero title="About UPFYA" lead="The Uganda Parliamentary Forum on Youth Affairs brings Members of Parliament together around youth affairs, connecting young people’s concerns with legislation, policy, budgets, oversight and national dialogue."><Crumbs slot="crumbs" here="About" /></PageHero>
+  <section class="up-section" aria-labelledby="identity"><div class="up-container">
+    <div class="up-section-head"><h2 id="identity">What we stand for</h2></div>
+    <div class="up-grid up-grid-wide">
+      <article class="up-tile"><span class="up-eyebrow">Vision</span><h3 class="up-tile-title">A responsible, active and empowered youth citizenry</h3></article>
+      <article class="up-tile"><span class="up-eyebrow">Mission</span><p>To promote policies and programmes that place young people at the core of Uganda’s governance and development process, through legislation, advocacy, networking and outreach.</p></article>
+    </div>
+    <div class="up-grid" style="margin-top: 16px;">{values.map(([name, text]) => <article class="up-tile"><span class="up-eyebrow">Value</span><h3 class="up-tile-title">{name}</h3><p>{text}</p></article>)}</div>
+  </div></section>
+  <section class="up-section up-section-sunken" aria-labelledby="leadership"><div class="up-container">
+    <div class="up-section-head"><h2 id="leadership">Leadership</h2><p>The Executive Committee of nine, elected by the members.</p></div>
+    <People />
+  </div></section>
+  <section class="up-section" aria-labelledby="how"><div class="up-container">
+    <div class="up-section-head"><h2 id="how">How the Forum works</h2><p>Five constitutional organs. The draft Five-Year Blueprint also proposes five departments in the Secretariat.</p></div>
+    <div class="up-split">
+      <div class="up-main"><div class="up-scroll"><table class="up-table"><caption class="up-eyebrow" style="text-align: left; padding-bottom: 8px;">Constitutional organs</caption><tbody>{organs.map(([name, text]) => <tr><th scope="row">{name}</th><td>{text}</td></tr>)}</tbody></table></div></div>
+      <div class="up-side"><div class="up-tile"><h3 class="up-tile-title">Legal form</h3><p>A voluntary, non-partisan, not-for-profit company limited by guarantee, without share capital. Its financial year runs January to December. The draft Five-Year Blueprint proposes a July to June planning year, pending approval.</p></div></div>
+    </div>
+    <div style="margin-top: 24px;"><Notice tone="warning" title="Proposed, pending approval"><p>The five departments come from the draft Five-Year Blueprint 2026–2031 and are pending approval.</p></Notice></div>
+    <div class="up-grid" style="margin-top: 24px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));">{departments.map((d) => <article class="up-tile"><span class="up-eyebrow">Proposed department</span><h3 class="up-tile-title">{d.name}</h3><p>{d.portfolio}</p></article>)}</div>
+  </div></section>
+</Page>

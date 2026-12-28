@@ -1,0 +1,27 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import PageHero from '../../components/PageHero.astro';
+import People from '../../components/People.astro';
+import Page from '../../layouts/Page.astro';
+const offices = [
+  ['Patron', '[Name]', 'A ceremonial officer, elected for five years.'],
+  ['Coordinator', '[Name]', 'Heads the Secretariat and is the accounting officer, for a term of five years.'],
+  ['Legal Adviser', '[Name]', 'Appointed by the Executive Committee with the approval of the Annual General Meeting, for two years.'],
+];
+const trustees = ['The parliamentary commissioners', 'The Leader of the Opposition', 'The Government Chief Whip', 'Two development partners', 'One former chairperson of the Forum', 'The Prime Minister', 'The chairperson of the National Youth Council', 'The minister responsible for youth and children’s affairs'];
+---
+<Page title="Leadership" description="Who leads the Uganda Parliamentary Forum on Youth Affairs: the Executive Committee, Patron, Board of Trustees, Coordinator and Legal Adviser." section="/about">
+  <PageHero title="Leadership" lead="Members of Parliament elect an Executive Committee of nine to lead the Forum. Names and photos appear here once they are confirmed and approved."><Crumbs slot="crumbs" trail={[['About', '/about']]} here="Leadership" /></PageHero>
+  <section class="up-section up-section-sunken" aria-labelledby="committee"><div class="up-container">
+    <div class="up-section-head"><h2 id="committee">Executive Committee</h2><p>Members serve for two and a half years and can be re-elected once. Four of the nine represent Uganda’s four regions.</p></div>
+    <People />
+  </div></section>
+  <section class="up-section" aria-labelledby="offices"><div class="up-container">
+    <div class="up-section-head"><h2 id="offices">Other offices</h2></div>
+    <div class="up-grid">{offices.map(([office, name, text]) => <article class="up-tile"><span class="up-eyebrow">{office}</span><h3 class="up-tile-title">{name}</h3><p>{text}</p></article>)}</div>
+  </div></section>
+  <section class="up-section up-section-sunken" aria-labelledby="trustees"><div class="up-container">
+    <div class="up-section-head"><h2 id="trustees">Board of Trustees</h2><p>The Forum’s constitution says the Board includes the holders of these offices. Current members: [Names].</p></div>
+    <ul class="up-ordered">{trustees.map((t) => <li>{t}</li>)}</ul>
+  </div></section>
+</Page>
