@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Astro and build output
+dist/
+.astro/
+
+# Local environment and secrets
+.env*
+
+# Register downloaded at build time (scripts/fetch-register.mjs)
+src/data/register.live.csv
+src/data/register.live.meta.json
+
+# Checks and screenshots
+build-check/
+test-results/
+playwright-report/
+
+# Logs and system files
+*.log
+.DS_Store
+.vscode/
+.idea/
