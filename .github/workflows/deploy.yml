@@ -1,0 +1,45 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Every day at 05:17 in Kampala, to pick up changes to the register.
+  schedule:
+    - cron: '17 2 * * *'
+  # Lets n8n, or a person in the Actions tab, start a rebuild.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time. A running one is allowed to finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Gives the site's current address: the github.io one now, upfya.org once it is set in the repository's Pages settings.
+      - id: pages
+        uses: actions/configure-pages@v6
+      - uses: withastro/action@v6
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          REGISTER_CSV_URL: ${{ vars.REGISTER_CSV_URL }}
+          PUBLIC_ISSUE_FORM_ENDPOINT: ${{ vars.PUBLIC_ISSUE_FORM_ENDPOINT }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
