@@ -1,0 +1,5 @@
+---
+import { url } from '../lib/url';
+interface Props { href: string }
+---
+<a href={url(Astro.props.href)} class="up-link"><slot /></a>

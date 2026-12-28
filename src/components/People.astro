@@ -1,0 +1,5 @@
+---
+import { committee } from '../data/forum';
+/** The Executive Committee. Names and photos appear only once supplied and approved. */
+---
+<div class="up-grid up-grid-wide">{committee.map((person) => <article class="up-tile"><div class="up-avatar" data-picture-slot="true">[Approved photo]</div><h3 class="up-tile-title">{person.name}</h3><p>{person.role}</p></article>)}</div>

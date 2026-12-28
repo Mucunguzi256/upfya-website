@@ -1,0 +1,4 @@
+---
+interface Props { facts: [string, string][] }
+---
+<dl class="up-card-facts">{Astro.props.facts.map(([term, value]) => <div><dt>{term}</dt><dd>{value}</dd></div>)}</dl>

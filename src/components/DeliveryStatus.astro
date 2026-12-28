@@ -1,0 +1,7 @@
+---
+import { STATUS, type DeliveryState } from '../lib/stages';
+interface Props { status: DeliveryState; reason?: string; class?: string }
+const { status, reason, class: className } = Astro.props;
+const s = STATUS[status];
+---
+<span class:list={['up-status', className]}><span class:list={['up-badge', `up-badge-${s.tone}`]} data-status={status}><span class="up-badge-dot" aria-hidden="true"></span>{s.label}</span>{reason && <span class="up-status-reason">{reason}</span>}</span>

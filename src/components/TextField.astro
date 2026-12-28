@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+interface Props extends Omit<HTMLAttributes<'input'>, 'class' | 'id'> {
+  id: string;
+  label: string;
+  hint?: string;
+  error?: string;
+  multiline?: boolean;
+  class?: string;
+}
+const { id, label, hint, error, multiline, class: className, ...input } = Astro.props;
+const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
+const Tag = multiline ? 'textarea' : 'input';
+---
+<div class:list={['up-field', error && 'up-field-invalid', className]}>
+  <label class="up-field-label" for={id}>{label}</label>
+  {hint && <div class="up-field-hint" id={`${id}-hint`}>{hint}</div>}
+  {error && <div class="up-field-error" id={`${id}-error`}><span class="up-visually-hidden">Error: </span>{error}</div>}
+  <Tag {...input} id={id} class="up-field-input" aria-describedby={describedBy} aria-invalid={error ? 'true' : undefined}></Tag>
+</div>

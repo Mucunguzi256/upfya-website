@@ -1,0 +1,44 @@
+---
+import '@fontsource/source-sans-3/400.css';
+import '@fontsource/source-sans-3/600.css';
+import '@fontsource/source-sans-3/700.css';
+import '@fontsource/source-sans-3/900.css';
+import '@fontsource/source-code-pro/500.css';
+import '../styles/tokens.css';
+import '../styles/tokens-system-dark.css';
+import '../styles/bundle.css';
+import '../styles/site.css';
+import Masthead from '../components/Masthead.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { SECTIONS, type Section } from '../lib/nav';
+import { url } from '../lib/url';
+interface Props { title?: string; description: string; section?: Section }
+const { title, description, section } = Astro.props;
+const name = 'Uganda Parliamentary Forum on Youth Affairs (UPFYA)';
+const fullTitle = title ? `${title} | UPFYA` : name;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// The GitHub Pages address is a preview. Only upfya.org should appear in search results.
+const isPreview = Astro.site?.hostname !== 'upfya.org';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {isPreview && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <meta property="og:site_name" content={name} />
+    <meta property="og:title" content={title ?? name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <script is:inline>try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch {}</script>
+  </head>
+  <body>
+    <Masthead nav={SECTIONS.map(([label, href]) => ({ label, href, current: href === section }))} />
+    <main id="main"><slot /></main>
+    <SiteFooter contact="[Secretariat address, phone and email]" />
+  </body>
+</html>

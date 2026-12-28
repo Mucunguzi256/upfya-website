@@ -1,0 +1,26 @@
+---
+import { FOOTER } from '../lib/nav';
+import { url } from '../lib/url';
+import ThemeToggle from './ThemeToggle.astro';
+interface Props { columns?: [string, [string, string][]][]; contact?: string; small?: string; class?: string }
+const { columns = FOOTER, contact, small = 'Built with the UPFYA design system.', class: className } = Astro.props;
+---
+<footer class:list={['up-foot', className]}>
+  <div class="up-foot-stripe" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="up-container">
+    <div class="up-foot-inner">
+      <div class="up-foot-brand">
+        <span class="up-foot-name">UPFYA</span>
+        <p>Uganda Parliamentary Forum on Youth Affairs. A voluntary, non-partisan, not-for-profit forum of Members of the Parliament of Uganda.</p>
+        {contact && <p>{contact}</p>}
+      </div>
+      {columns.map(([heading, links]) => (
+        <nav class="up-foot-col" aria-label={heading}>
+          <h2>{heading}</h2>
+          <ul>{links.map(([label, href]) => <li><a href={url(href)}>{label}</a></li>)}</ul>
+        </nav>
+      ))}
+    </div>
+    <div class="up-foot-small site-foot-small"><span>{small}</span><ThemeToggle /></div>
+  </div>
+</footer>

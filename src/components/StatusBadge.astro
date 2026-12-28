@@ -1,0 +1,7 @@
+---
+import { STAGES, type TrackerStage } from '../lib/stages';
+interface Props { stage: TrackerStage; class?: string }
+const { stage, class: className } = Astro.props;
+const s = STAGES[stage];
+---
+<span class:list={['up-badge', `up-badge-${s.tone}`, className]} data-stage={stage}><span class="up-badge-dot" aria-hidden="true"></span><slot>{s.label}</slot></span>

@@ -1,0 +1,10 @@
+---
+interface Props { tone?: 'info' | 'success' | 'warning' | 'error'; title?: string; class?: string }
+const TITLES = { info: 'Important', success: 'Done', warning: 'Warning', error: 'There is a problem' };
+const { tone = 'info', title = TITLES[tone], class: className } = Astro.props;
+const urgent = tone === 'error' || tone === 'success';
+---
+<div class:list={['up-notice', `up-notice-${tone}`, className]} role={urgent ? 'alert' : 'region'} aria-label={urgent ? undefined : title}>
+  <p class="up-notice-head">{title}</p>
+  <div class="up-notice-body"><slot /></div>
+</div>

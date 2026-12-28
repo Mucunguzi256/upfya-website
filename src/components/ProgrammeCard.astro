@@ -1,0 +1,15 @@
+---
+import { PROGRAMME_STATUS, type ProgrammeStatus } from '../lib/stages';
+import { url } from '../lib/url';
+interface Props { title: string; department?: string; status?: ProgrammeStatus; summary?: string; meta?: string; href?: string; class?: string }
+const { title, department, status, summary, meta, href, class: className } = Astro.props;
+---
+<article class:list={['up-prog', className]}>
+  <div class="up-prog-band" aria-hidden="true"></div>
+  <div class="up-prog-body">
+    {department && <div class="up-prog-dept">{department}</div>}
+    <h3 class="up-prog-title">{href ? <a href={url(href)}>{title}</a> : title}</h3>
+    {summary && <p class="up-prog-summary">{summary}</p>}
+    <div class="up-prog-foot">{status && <span class="up-badge up-badge-neutral">{PROGRAMME_STATUS[status]}</span>}{meta && <span>{meta}</span>}</div>
+  </div>
+</article>

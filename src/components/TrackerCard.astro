@@ -1,0 +1,28 @@
+---
+import DeliveryStatus from './DeliveryStatus.astro';
+import StatusBadge from './StatusBadge.astro';
+import StepIndicator from './StepIndicator.astro';
+import { ROLES, stageStep, type DeliveryState, type Role, type TrackerStage } from '../lib/stages';
+import { url } from '../lib/url';
+interface Props {
+  reference: string; title: string; stage: TrackerStage; role?: Role;
+  vehicle?: string; champion?: string; alternate?: string;
+  status?: DeliveryState; reason?: string; lastMoved?: string; next?: string;
+  href?: string; class?: string;
+  [data: `data-${string}`]: string | undefined;
+}
+const { reference, title, stage, role, vehicle, champion, alternate, status, reason, lastMoved, next, href, class: className, ...data } = Astro.props;
+const facts = [
+  ['Vehicle', vehicle],
+  ['Champion', champion && champion + (alternate ? ` (alternate: ${alternate})` : '')],
+  ['Last movement', lastMoved],
+  ['Next step', next],
+].filter(([, value]) => value);
+---
+<article class:list={['up-card', className]} {...data}>
+  <div class="up-card-top"><span class="up-card-ref">{reference}{role && <span class="up-card-role">{` · ${ROLES[role]}`}</span>}</span><StatusBadge stage={stage} /></div>
+  <h3 class="up-card-title">{href ? <a href={url(href)}>{title}</a> : title}</h3>
+  {facts.length > 0 && <dl class="up-card-facts">{facts.map(([term, value]) => <div><dt>{term}</dt><dd>{value}</dd></div>)}</dl>}
+  {status && <DeliveryStatus status={status} reason={reason} />}
+  <StepIndicator current={stageStep(stage)} compact />
+</article>

@@ -1,0 +1,18 @@
+---
+/** The opening band of a page. Slots: crumbs, actions, aside. */
+interface Props { tone?: 'light' | 'sunken' | 'dark'; eyebrow?: string; title: string; lead?: string; motif?: boolean; class?: string }
+const { tone = 'light', eyebrow, title, lead, motif, class: className } = Astro.props;
+---
+<section class:list={['up-hero', `up-hero-${tone}`, className]}>
+  {motif && <svg class="up-hero-motif" viewBox="0 0 340 340" aria-hidden="true" focusable="false">{[60, 110, 160, 210, 260].map((r) => <circle cx="340" cy="340" r={r} />)}</svg>}
+  <div class="up-container up-hero-inner">
+    <div class="up-hero-text">
+      <slot name="crumbs" />
+      {eyebrow && <div class="up-hero-eyebrow">{eyebrow}</div>}
+      <h1>{title}</h1>
+      {lead && <p class="up-hero-lead">{lead}</p>}
+      {Astro.slots.has('actions') && <div class="up-hero-actions"><slot name="actions" /></div>}
+    </div>
+    {Astro.slots.has('aside') && <div class="up-hero-aside"><slot name="aside" /></div>}
+  </div>
+</section>

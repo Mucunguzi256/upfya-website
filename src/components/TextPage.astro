@@ -1,0 +1,17 @@
+---
+import { getEntry } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import type { Section } from '../lib/nav';
+import Crumbs from './Crumbs.astro';
+import Markdown from './Markdown.astro';
+import PageHero from './PageHero.astro';
+/** A page of plain text, edited in src/content/pages. */
+interface Props { id: string; section?: Section; trail?: [string, string][] }
+const { id, section, trail } = Astro.props;
+const entry = await getEntry('pages', id);
+if (!entry) throw new Error(`No page called "${id}" in src/content/pages`);
+---
+<Page title={entry.data.title} description={entry.data.lead} section={section}>
+  <PageHero title={entry.data.title} lead={entry.data.lead}><Crumbs slot="crumbs" trail={trail} here={entry.data.title} /></PageHero>
+  <section class="up-section" style="padding-top: 0px;"><div class="up-container"><div class="up-prose site-md"><Markdown entry={entry} /></div></div></section>
+</Page>

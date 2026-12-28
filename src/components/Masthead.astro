@@ -1,0 +1,24 @@
+---
+import { url } from '../lib/url';
+interface Props {
+  nav?: { label: string; href: string; current?: boolean }[];
+  identity?: string;
+  homeHref?: string;
+  mainHref?: string;
+  class?: string;
+}
+const { nav = [], identity = 'A cross-party forum of Members of the Parliament of Uganda', homeHref = '/', mainHref = '#main', class: className } = Astro.props;
+---
+<header class:list={['up-mast', className]}>
+  <a class="up-skip" href={mainHref}>Skip to main content</a>
+  <div class="up-mast-stripe" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="up-mast-id">{identity}</div>
+  <div class="up-mast-main">
+    <a class="up-mast-home up-focus" href={url(homeHref)}><slot name="logo" /><span>UPFYA</span><span class="up-visually-hidden">{' '}Uganda Parliamentary Forum on Youth Affairs, home</span></a>
+    {nav.length > 0 && (
+      <nav class="up-mast-nav" aria-label="Main">
+        <ul>{nav.map((item) => <li><a href={url(item.href)} aria-current={item.current ? 'page' : undefined}>{item.label}</a></li>)}</ul>
+      </nav>
+    )}
+  </div>
+</header>

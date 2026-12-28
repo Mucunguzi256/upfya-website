@@ -1,0 +1,7 @@
+---
+import { url } from '../lib/url';
+/** Breadcrumb trail. Home is added; `here` is the current page. */
+interface Props { trail?: [string, string][]; here: string }
+const { trail = [], here } = Astro.props;
+---
+<nav class="up-crumbs" aria-label="Breadcrumb">{([['Home', '/'], ...trail] as [string, string][]).map(([label, href]) => <><a href={url(href)}>{label}</a> › </>)}<span aria-current="page">{here}</span></nav>

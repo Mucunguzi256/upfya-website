@@ -1,0 +1,36 @@
+/* Site-only styles. The design system's own files (tokens.css, bundle.css) stay unchanged. */
+:root { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+
+/* The design system gives these links no focus ring of their own. */
+.up-crumbs a:focus-visible, .up-tile-title a:focus-visible, .up-prog-title a:focus-visible, .site-md a:focus-visible, .up-check input:focus-visible, .up-scroll:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.up-hero-dark a:focus-visible, .up-hero-dark .up-btn:focus-visible { outline-color: #FCDC04; }
+
+/* Text written in Markdown takes the same styles as the templates' h2, list and link classes. */
+.site-md h2 { font-size: 28px; line-height: 34px; font-weight: 700; }
+.site-md ul, .site-md ol { margin: 0 0 var(--space-4); padding-left: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2); font-size: 16px; line-height: 24px; }
+.site-md a { color: var(--primary); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.site-md a:hover { color: var(--red); }
+
+/* Theme toggle, in the foot's last line. */
+.site-foot-small { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2) var(--space-4); }
+.site-theme { font: inherit; color: var(--on-earth); background: none; border: 0; padding: 0; min-height: 24px; margin: -2px 0; cursor: pointer; display: inline-flex; align-items: center; gap: var(--space-2); }
+.site-theme[hidden] { display: none; }
+.site-theme::before { content: ""; width: 14px; height: 14px; border-radius: var(--radius-pill); border: 2px solid currentColor; box-sizing: border-box; }
+.site-theme[aria-pressed="true"]::before { background: #FCDC04; }
+.site-theme:hover { color: #FCDC04; }
+.site-theme:focus-visible { outline: 3px solid #FCDC04; outline-offset: 2px; }
+
+/* Scorecard: counts the cards the filters leave visible. */
+.site-results { counter-reset: shown; }
+.site-results .up-card { counter-increment: shown; }
+.site-count { margin: var(--space-6) 0 0; font-weight: 600; }
+.site-count::after { content: counter(shown); }
+/* A link, because the filters apply at once; drawn like the template's button. */
+.site-show { box-sizing: border-box; text-decoration: none; }
+
+/* Screens narrower than a wide card (340px plus the page margins), such as 1280px at 400% zoom. */
+@media (max-width: 371px) {
+  .up-grid-wide { grid-template-columns: minmax(0, 1fr); }
+  body { overflow-wrap: break-word; }
+}

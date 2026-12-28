@@ -1,0 +1,8 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../lib/url';
+/** Shows an entry's text, pointing its internal links at the right base path. */
+interface Props { entry: CollectionEntry<'programmes' | 'news' | 'library' | 'pages'> }
+const html = (Astro.props.entry.rendered?.html ?? '').replace(/href="(\/[^"]*)"/g, (_, path) => `href="${url(path)}"`);
+---
+<Fragment set:html={html} />

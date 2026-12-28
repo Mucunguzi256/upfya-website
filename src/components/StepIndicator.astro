@@ -1,0 +1,16 @@
+---
+import { STAGES } from '../lib/stages';
+interface Props { steps?: string[]; current: number; compact?: boolean; class?: string }
+const { steps = Object.values(STAGES).map((s) => s.label), current: at, compact, class: className } = Astro.props;
+const current = Math.max(0, Math.min(at, steps.length - 1));
+const note = { done: ', done', current: '', todo: ', not yet' };
+---
+<div class:list={['up-steps', compact && 'up-steps-compact', className]}>
+  <p class="up-steps-summary">Step {current + 1} of {steps.length}: {steps[current]}</p>
+  <ol class="up-steps-list" style={`--n: ${steps.length};`}>
+    {steps.map((label, i) => {
+      const state = i < current ? 'done' : i === current ? 'current' : 'todo';
+      return <li class={`up-step up-step-${state}`} aria-current={state === 'current' ? 'step' : undefined}><span class="up-step-bar" aria-hidden="true"></span><span class="up-step-label">{label}<span class="up-visually-hidden">{note[state]}</span></span></li>;
+    })}
+  </ol>
+</div>
