@@ -1,0 +1,18 @@
+column,public,what it holds
+id,yes,"Identifier, such as 1-5-1: chapter, section and place in the section"
+reference,yes,"Chapter reference shown on the page, such as Chapter 1.5"
+title,yes,"The action in plain words, one sentence"
+summary,yes,"What the Agenda asks, in one or two sentences"
+chapter,yes,"Chapter number, 1 to 7"
+theme,yes,Theme name
+vehicle,yes,"Bill, Motion, Parliamentary question, Committee inquiry, Budget line or Report; empty where the Agenda names none"
+tier,yes,"1, 2 or 3, where the action is in the chapter 8 schedule"
+role,yes,"acts, pursues or makes-case; empty where the Agenda's verb is not in its reading note"
+stage,yes,"not-started, notice, tabled, committee, reported, passed, budget, execution or delivered"
+champion,yes,"The champion MP, from the caucus resolution"
+alternate,yes,"The alternate MP, from the caucus resolution"
+status,yes,"on-track, delayed or blocked"
+reason,yes,One-line reason for the status
+last_movement,yes,"Date of last movement, as YYYY-MM-DD"
+next_step,yes,"Next step, with its owner and date"
+public,yes,"yes to show the row on the site, no to hold it back"
